@@ -1,7 +1,8 @@
 (ns task.core
+  (:require [task.labassessment.DataPipeline :as pipeline])
   (:gen-class))
 
 (defn -main
-  "I don't do a whole lot ... yet."
+  "Forwards `lein run` to the complete DataPipeline program."
   [& args]
-  (println "Hello, World!"))
+  (apply pipeline/-main args))

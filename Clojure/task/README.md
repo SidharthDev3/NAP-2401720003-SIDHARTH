@@ -1,34 +1,45 @@
-# task
+# Clojure Practical Assignment: Data Pipeline with Web and Database
 
-FIXME: description
+This small application meets all four practical-assignment requirements.
 
-## Installation
+1. `process-students` uses `filter`, `map`, and `reduce`. It keeps students
+   with 50 or more marks, adds 5 bonus marks, and totals the marks.
+2. A Ring web endpoint at `/results` returns the processed data.
+3. An H2 relational database stores and reads students. Each database action
+   has `try/catch` error handling.
+4. The code uses Java JDBC classes (`DriverManager`, `PreparedStatement`, and
+   `ResultSet`) through Clojure's Java interop.
 
-Download from https://example.com/FIXME.
+## Run the console demonstration
 
-## Usage
+From this folder, run:
 
-FIXME: explanation
+```powershell
+lein run
+```
 
-    $ java -jar task-0.1.0-standalone.jar [args]
+It creates an in-memory database, saves example students, reads them back,
+and prints the processed result.
 
-## Options
+## Run the web server
 
-FIXME: listing of options this app accepts.
+```powershell
+lein run server
+```
 
-## Examples
+Then open these addresses in a browser:
 
-...
+- `http://localhost:3000/results` — processed students and total marks
+- `http://localhost:3000/students` — students read from the database
 
-### Bugs
+The responses are EDN, Clojure's simple data format. Stop the server with
+`Ctrl+C`.
 
-...
+## Run tests
 
-### Any Other Sections
-### That You Think
-### Might be Useful
-
-## License
+```powershell
+lein test
+```
 
 Copyright © 2026 FIXME
 
